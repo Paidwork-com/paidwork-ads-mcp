@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.paidwork.ads/mcp",
+  "title": "Paidwork Ads",
+  "description": "Pay real people on Paidwork to visit, sign up, install, test with screen recordings or label data.",
+  "version": "2026.12.18",
+  "websiteUrl": "https://ads.paidwork.com/developers#mcp",
+  "icons": [
+    {
+      "src": "https://zrcdn.net/static/meta/apple-icon-180x180.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://zrcdn.net/static/meta/android-icon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ads.paidwork.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: \"Bearer <API key>\" from Settings > API keys. Without it the client signs in with OAuth.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "serverCard": "https://ads.paidwork.com/mcp/server-card",
+      "oauthProtectedResource": "https://ads.paidwork.com/.well-known/oauth-protected-resource/mcp",
+      "openapi": "https://ads.paidwork.com/api/v1/openapi.json",
+      "testMode": "Test keys (pwk_test_...) and test connections use a sandbox: nothing is shown to people or charged."
+    }
+  }
+}

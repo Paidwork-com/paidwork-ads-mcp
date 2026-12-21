@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "paidwork-ads": {
+      "type": "http",
+      "url": "https://ads.paidwork.com/mcp",
+      "headers": { "Authorization": "Bearer ${PAIDWORK_ADS_KEY}" }
+    }
+  }
+}

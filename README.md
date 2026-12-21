@@ -1,0 +1,93 @@
+# Paidwork Ads MCP server
+
+Let an AI agent pay real people to do things: visit a site, sign up, install or test an app, buy, follow a
+profile, compare two answers or label data. People on [Paidwork](https://www.paidwork.com) do the task and
+send proof; you pay only for accepted results, from a prepaid balance.
+
+- **Endpoint:** `https://ads.paidwork.com/mcp` (remote MCP server, Streamable HTTP)
+- **Sign-in:** OAuth. Your client opens the Paidwork Ads sign-in and you choose what the agent may do.
+  No API key is copied anywhere. Software without a browser can send an API key instead.
+- **Registry name:** `com.paidwork.ads/mcp`
+- **Docs:** <https://ads.paidwork.com/developers> · **For agents:** <https://ads.paidwork.com/for-agents>
+
+This repository holds the client configuration, a Claude Code plugin and examples. The server itself is
+hosted by Paidwork; there is nothing to install or run.
+
+## Connect
+
+### Claude Code (plugin: server + a skill for running campaigns)
+
+```
+/plugin marketplace add Paidwork-com/paidwork-ads-mcp
+/plugin install paidwork-ads@paidwork
+```
+
+Then run `/mcp`, choose `paidwork-ads` and sign in.
+
+### Claude Code (server only)
+
+```
+claude mcp add --transport http paidwork-ads https://ads.paidwork.com/mcp
+```
+
+### Claude (claude.ai and desktop) and ChatGPT
+
+Settings → Connectors → add a custom connector → paste `https://ads.paidwork.com/mcp`.
+
+### Cursor
+
+Use the **Add to Cursor** button on <https://ads.paidwork.com/developers#mcp-install> (GitHub does not allow
+`cursor://` links here), or put this in `.cursor/mcp.json`:
+
+```json
+{ "mcpServers": { "paidwork-ads": { "url": "https://ads.paidwork.com/mcp" } } }
+```
+
+### VS Code and other clients
+
+Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file is in
+[`examples/mcp.json`](examples/mcp.json); with an API key instead of OAuth,
+[`examples/mcp-with-api-key.json`](examples/mcp-with-api-key.json).
+
+## What an agent can do
+
+| Area | Tools |
+|---|---|
+| Account and money | `get_account`, `get_balance`, `create_top_up_link`, `get_billing_history`, `get_invoice_link` |
+| Create campaigns | `create_ad_campaign` (visit, sign up, install, buy, follow, with proof), `create_campaign` (compare two responses, pick a label), `add_units` |
+| Plan | `list_task_templates`, `list_targeting`, `suggest_price`, `improve_campaign_text` |
+| Manage | `list_campaigns`, `get_campaign`, `update_campaign`, `resubmit_campaign`, `pause_campaign`, `resume_campaign`, `delete_campaign` |
+| Results | `get_completions`, `get_results`, `list_proofs`, `get_overview`, `get_analytics`, `get_campaign_reports` |
+| Run on its own | `list_events`, webhooks (`create_webhook` and others), `create_api_key`, `revoke_api_key` |
+| Work with people | `dispute_completion`, `send_message`, `set_worker_list`, `update_campaign_extras` |
+
+50 tools in total; `tools/list` is the source of truth. Every tool says whether it only reads
+(`readOnlyHint`), changes something, or reaches real people (`openWorldHint`).
+
+## Safety
+
+- **You approve the access.** On the sign-in page you pick the permissions, and can set spending limits:
+  per day, in total, per campaign and per result.
+- **Test mode.** Approve the connection in test mode (or use a `pwk_test_` key) and campaigns stay in a
+  sandbox: never shown to people, never charged, answers are simulated.
+- **Review.** Paidwork staff review every new campaign before people see it, and every proof.
+- **Money.** Nothing is spent on a result that was not accepted.
+
+## Try it
+
+After connecting, ask your agent:
+
+- "What is my Paidwork Ads balance, and is this connection in test mode?"
+- "Create a test campaign: 20 people in Poland sign up on example.com, with a screenshot as proof."
+- "How is my last campaign doing? Show the accepted proof."
+
+## REST API
+
+The same account works over REST: [OpenAPI 3.1](https://ads.paidwork.com/api/v1/openapi.json), first calls
+in [`examples/rest-quickstart.sh`](examples/rest-quickstart.sh).
+
+## Links
+
+- Server card: <https://ads.paidwork.com/mcp/server-card>
+- Terms: <https://policies.paidwork.com/paidwork-ads-terms> · Privacy: <https://policies.paidwork.com/privacy-policy>
+- Support: <ads@paidwork.com> · <https://ads.paidwork.com/contact-us>

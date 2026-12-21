@@ -1,0 +1,10 @@
+{
+  "name": "paidwork-ads",
+  "description": "Pay real people on Paidwork to visit, sign up, install, compare answers or label data. Adds the Paidwork Ads MCP server and a skill for running campaigns.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Paidwork",
+    "url": "https://ads.paidwork.com"
+  },
+  "homepage": "https://ads.paidwork.com/for-agents"
+}

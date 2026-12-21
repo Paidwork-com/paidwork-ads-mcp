@@ -1,0 +1,13 @@
+{
+  "name": "paidwork",
+  "owner": {
+    "name": "Paidwork"
+  },
+  "plugins": [
+    {
+      "name": "paidwork-ads",
+      "source": "./",
+      "description": "Pay real people on Paidwork to visit, sign up, install, compare answers or label data."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paidwork-ads": {
+      "type": "http",
+      "url": "https://ads.paidwork.com/mcp"
+    }
+  }
+}
