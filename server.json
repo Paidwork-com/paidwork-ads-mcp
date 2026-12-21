@@ -3,8 +3,13 @@
   "name": "com.paidwork.ads/mcp",
   "title": "Paidwork Ads",
   "description": "Pay real people on Paidwork to visit, sign up, install, test with screen recordings or label data.",
-  "version": "2026.12.18",
+  "version": "2026.12.22",
   "websiteUrl": "https://ads.paidwork.com/developers#mcp",
+  "repository": {
+    "url": "https://github.com/Paidwork-com/paidwork-ads-mcp",
+    "source": "github",
+    "id": "1506330064"
+  },
   "icons": [
     {
       "src": "https://zrcdn.net/static/meta/apple-icon-180x180.png",
