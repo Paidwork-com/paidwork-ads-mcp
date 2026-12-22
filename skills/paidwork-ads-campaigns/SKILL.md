@@ -1,6 +1,6 @@
 ---
 name: paidwork-ads-campaigns
-description: Run marketing and research campaigns with real people through the Paidwork Ads MCP server. Use when the user wants real people to visit a site, sign up, install or test an app, buy, follow a profile, compare two answers or label data, or asks about the balance, results, proof or analytics of a Paidwork Ads campaign.
+description: Run marketing and research campaigns with real people through the Paidwork Ads MCP server. Use when the user wants real people to visit a site, sign up, install or test an app, buy, compare two answers or label data, or asks about the balance, results, proof or analytics of a Paidwork Ads campaign.
 ---
 
 # Paidwork Ads campaigns
@@ -22,7 +22,7 @@ accepted results, from a prepaid balance. Use the `paidwork-ads` MCP server for 
 
 | The user wants | Tool |
 |---|---|
-| People visit a link, sign up, install, buy, follow or apply, and send a screenshot or link as proof | `create_ad_campaign` |
+| People visit a link, sign up, install, buy or apply, and send a screenshot or link as proof | `create_ad_campaign` |
 | People compare two responses or pick a label (evaluating AI output, labelling data) | `create_campaign`, then `add_units` for more tasks |
 
 ## Usual flow

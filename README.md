@@ -2,8 +2,8 @@
 
 [![Paidwork Ads MCP connector: tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.paidwork.ads/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.paidwork.ads/mcp)
 
-Let an AI agent pay real people to do things: visit a site, sign up, install or test an app, buy, follow a
-profile, compare two answers or label data. People on [Paidwork](https://www.paidwork.com) do the task and
+Let an AI agent pay real people to do things: visit a site, sign up, install or test an app, buy,
+compare two answers or label data. People on [Paidwork](https://www.paidwork.com) do the task and
 send proof; you pay only for accepted results, from a prepaid balance.
 
 - **Endpoint:** `https://ads.paidwork.com/mcp` (remote MCP server, Streamable HTTP)
@@ -56,7 +56,7 @@ Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file
 | Area | Tools |
 |---|---|
 | Account and money | `get_account`, `get_balance`, `create_top_up_link`, `get_billing_history`, `get_invoice_link` |
-| Create campaigns | `create_ad_campaign` (visit, sign up, install, buy, follow, with proof), `create_campaign` (compare two responses, pick a label), `add_units` |
+| Create campaigns | `create_ad_campaign` (visit, sign up, install, buy, apply, with proof), `create_campaign` (compare two responses, pick a label), `add_units` |
 | Plan | `list_task_templates`, `list_targeting`, `suggest_price`, `improve_campaign_text` |
 | Manage | `list_campaigns`, `get_campaign`, `update_campaign`, `resubmit_campaign`, `pause_campaign`, `resume_campaign`, `delete_campaign` |
 | Results | `get_completions`, `get_results`, `list_proofs`, `get_overview`, `get_analytics`, `get_campaign_reports` |
@@ -66,12 +66,35 @@ Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file
 50 tools in total; `tools/list` is the source of truth. Every tool says whether it only reads
 (`readOnlyHint`), changes something, or reaches real people (`openWorldHint`).
 
+## What it can do in your name
+
+Once you approve the matching permission, the server's tools can:
+
+- **Create, change, pause, resume and delete campaigns.** Deleting cannot be undone.
+- **Spend your prepaid balance** on accepted answers and actions, within the limits you set. It can create a
+  Stripe payment link to add funds; nothing is charged until you open and pay that link yourself.
+- **Send messages** to the people who did your tasks, dispute a completed task, and prefer or block a member.
+- **Change access:** create and revoke API keys no wider than its own access, and create, test and delete
+  webhooks that send campaign events to an address you choose.
+- **Change preferences:** the dashboard language and e-mail preferences. It can send a problem report to
+  Paidwork support.
+
+It cannot change the e-mail address, password, security settings or company details, and it cannot withdraw
+or transfer money.
+
+## What campaigns may not ask for
+
+Paidwork staff refuse campaigns that ask for reviews, ratings, testimonials or comments written to order,
+that pay for a follow, like or subscription, or that need fake accounts or sign-ups with made-up data. A
+campaign can ask people to look at your social profile and invite them to follow; payment never depends on it.
+Full rules: <https://policies.paidwork.com/advertising-policy>.
+
 ## Safety
 
 - **You approve the access.** On the sign-in page you pick the permissions, and can set spending limits:
   per day, in total, per campaign and per result.
 - **Test mode.** Approve the connection in test mode (or use a `pwk_test_` key) and campaigns stay in a
-  sandbox: never shown to people, never charged, answers are simulated.
+  sandbox: never shown to people, never charged, answers are placeholder test data.
 - **Review.** Paidwork staff review every new campaign before people see it, and every proof.
 - **Money.** Nothing is spent on a result that was not accepted.
 
