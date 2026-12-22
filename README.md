@@ -106,6 +106,29 @@ After connecting, ask your agent:
 - "Create a test campaign: 20 people in Poland sign up on example.com, with a screenshot as proof."
 - "How is my last campaign doing? Show the accepted proof."
 
+## Plugin package for ChatGPT and Codex
+
+The same server and skill are also packaged in the Agent Plugins format that the OpenAI plugin directory
+takes:
+
+| File | What it holds |
+|---|---|
+| [`plugin.json`](plugin.json) | Name, version, listing text, links, starter prompts, review test cases and the commerce declaration |
+| [`mcp.json`](mcp.json) | The server URL and its OAuth endpoints (dynamic client registration) |
+| [`skills/`](skills/paidwork-ads-campaigns/SKILL.md) | The campaign skill, shared with the Claude Code plugin |
+| [`assets/`](assets) | Icon and logo |
+
+Build the ZIP (needs PHP with the zip extension):
+
+```
+php scripts/build-openai-plugin.php
+```
+
+It checks the package against the directory's published limits, then writes
+`dist/paidwork-ads-<version>.zip` with those four parts only: no hidden files, forward-slash paths.
+`php scripts/build-openai-plugin.php --check` runs the checks without writing anything. No key or client
+secret belongs in the package; sign-in is OAuth.
+
 ## REST API
 
 The same account works over REST: [OpenAPI 3.1](https://ads.paidwork.com/api/v1/openapi.json), first calls

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "paidwork-ads": {
+      "type": "streamable-http",
+      "url": "https://ads.paidwork.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://ads.paidwork.com/oauth/authorize",
+            "tokenUrl": "https://ads.paidwork.com/oauth/token",
+            "registrationUrl": "https://ads.paidwork.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

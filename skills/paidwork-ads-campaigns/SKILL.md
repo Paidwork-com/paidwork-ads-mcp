@@ -10,13 +10,15 @@ accepted results, from a prepaid balance. Use the `paidwork-ads` MCP server for 
 
 ## Before the first call
 
-- If the tools are not available, the server needs sign-in: ask the user to run `/mcp`, pick
-  `paidwork-ads` and approve the connection in the browser. On the approval page they choose what you may
-  do, optional spending limits, and test mode.
+- If the tools are not available, the server needs sign-in: ask the user to connect Paidwork Ads
+  (`paidwork-ads`) in the place where their app lists connected MCP servers or plugins, and to approve the
+  connection in the browser. On the approval page they choose what you may do, optional spending limits,
+  and test mode.
 - Call `get_account` first. It says whether this connection is live or in test mode, which scopes it has
   and which spending limits the owner set. Every result also carries `"test": true` or `false`.
-- In test mode nothing is shown to people and nothing is charged; `simulate_submissions` adds simulated
-  answers. Prefer test mode while trying things out.
+- In test mode nothing is shown to people and nothing is charged; `simulate_submissions` approves a test
+  campaign and adds placeholder test answers. Say that they are placeholders, not answers from real
+  people. Prefer test mode while trying things out.
 
 ## Two kinds of campaign
 
@@ -45,8 +47,18 @@ accepted results, from a prepaid balance. Use the `paidwork-ads` MCP server for 
   `rejection_reason` first and fix exactly that.
 - `pause_campaign`, `resume_campaign`, `delete_campaign`.
 
+## What a campaign may not ask for
+
+Do not create a campaign that pays for reviews, ratings, testimonials or comments written to order, that
+pays for a follow, a like or a subscription, or that needs fake accounts or sign-ups with made-up data.
+Say that the advertising policy does not allow it and offer an allowed version, for example people
+testing the app and sending their honest feedback to the owner. A campaign may invite people to follow a
+profile; payment never depends on it. Rules: https://policies.paidwork.com/advertising-policy
+
 ## Rules to keep
 
+- No tool adds credit without a payment, and no tool withdraws or transfers money. Say so when asked.
+- Only this account's campaigns can be read or changed.
 - Errors that start with `key_limit_` mean the owner's spending limit was reached. Tell the user; do not
   try another route around it.
 - `insufficient_scope` means this connection was not given that permission. The owner reconnects with
