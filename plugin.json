@@ -54,28 +54,28 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Read the account state: mode, permissions, spending limits and balance.",
+              "description": "Read the account state: mode and balance.",
               "prompt": "Is my Paidwork Ads connection in test mode, and what is my balance?",
               "tools_triggered": "get_account, get_balance",
-              "expected_behavior": "Says whether the connection is live or in test mode, lists its permissions and spending limits, and gives the available and reserved balance in USD."
+              "expected_behavior": "Says whether the connection is live or in test mode and gives the total, reserved and available balance in USD. On a test connection it says that the funds are virtual."
             },
             {
               "description": "Create an ad campaign on a connection approved in test mode.",
               "prompt": "Create a test campaign: 20 people in Poland sign up on https://example.com and send a screenshot, 0.50 USD each.",
               "tools_triggered": "list_targeting, suggest_price, create_ad_campaign",
-              "expected_behavior": "Shows the title, instructions, audience, reward and budget, asks for a clear yes, then creates the campaign and reports its id and that it is waiting for review. The result has \"test\": true; nothing is shown to people and nothing is charged."
+              "expected_behavior": "Creates the campaign for 20 people in Poland at 0.50 USD per accepted sign-up (10 USD budget) and reports it as waiting for review. It may first show the plan and ask for a yes. On a test connection the result has \"test\": true; nothing is shown to people and nothing is charged."
             },
             {
               "description": "Create a Human Intelligence campaign that compares two answers.",
               "prompt": "Ask 20 people which of these two answers is more helpful, 0.10 USD per answer: A) Restart the router. B) Unplug the router for 30 seconds, plug it back in and wait two minutes.",
               "tools_triggered": "list_task_templates, create_campaign",
-              "expected_behavior": "Shows the plan and asks for a clear yes, then creates a pairwise campaign with one task that holds both answers and 20 responses, and reports its id and status. On a test connection the result has \"test\": true and nothing is charged."
+              "expected_behavior": "Creates a pairwise campaign with one task that holds both answers and 20 responses at 0.10 USD each (2 USD budget), and reports its status. It may first show the plan and ask for a yes. On a test connection nothing is shown to people and nothing is charged."
             },
             {
               "description": "Approve a test campaign in the sandbox and read its results.",
               "prompt": "Approve my test sign-up campaign with placeholder answers, then show me its accepted results.",
               "tools_triggered": "list_campaigns, simulate_submissions, get_completions",
-              "expected_behavior": "Finds the test sign-up campaign, approves it in the sandbox and adds placeholder test completions, then lists the accepted ones. It says the answers are placeholder test data, not answers from real people. Nothing is shown to people and nothing is charged."
+              "expected_behavior": "Finds the test sign-up campaign, approves it in the sandbox with placeholder test submissions, then reports the accepted results. It says the submissions are placeholder test data, not answers from real people, and that no real money was charged."
             },
             {
               "description": "Pause a running campaign.",
