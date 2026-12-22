@@ -1,5 +1,7 @@
 # Paidwork Ads MCP server
 
+[![Paidwork Ads MCP connector: tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.paidwork.ads/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.paidwork.ads/mcp)
+
 Let an AI agent pay real people to do things: visit a site, sign up, install or test an app, buy, follow a
 profile, compare two answers or label data. People on [Paidwork](https://www.paidwork.com) do the task and
 send proof; you pay only for accepted results, from a prepaid balance.
