@@ -1,0 +1,30 @@
+{
+  "name": "paidwork-ads",
+  "displayName": "Paidwork Ads",
+  "version": "1.0.0",
+  "description": "Pay real people on Paidwork to visit a site, sign up, install or test an app, compare two answers or label data, and read the proof they send. Adds the Paidwork Ads MCP server and a skill for running campaigns.",
+  "author": {
+    "name": "Paidwork",
+    "email": "ads@paidwork.com"
+  },
+  "publisher": "Paidwork",
+  "homepage": "https://ads.paidwork.com/for-agents",
+  "repository": "https://github.com/Paidwork-com/paidwork-ads-mcp",
+  "license": "MIT",
+  "logo": ".cursor-plugin/logo.png",
+  "category": "marketing",
+  "keywords": [
+    "marketing",
+    "user-acquisition",
+    "human-in-the-loop",
+    "data-labeling",
+    "ai-evaluation",
+    "app-testing"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "paidwork-ads": {
+      "url": "https://ads.paidwork.com/mcp"
+    }
+  }
+}

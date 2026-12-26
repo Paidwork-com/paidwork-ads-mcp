@@ -45,6 +45,9 @@ Use the **Add to Cursor** button on <https://ads.paidwork.com/developers#mcp-ins
 { "mcpServers": { "paidwork-ads": { "url": "https://ads.paidwork.com/mcp" } } }
 ```
 
+The repository is also a Cursor plugin (server + the campaign skill): the manifest is in
+[`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json).
+
 ### VS Code and other clients
 
 Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file is in
