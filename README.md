@@ -140,6 +140,7 @@ in [`examples/rest-quickstart.sh`](examples/rest-quickstart.sh).
 ## Links
 
 - For n8n: [n8n-nodes-paidwork-ads](https://github.com/Paidwork-com/n8n-nodes-paidwork-ads) (campaigns, questions, conversions from a CRM and a trigger)
+- For Dart and Flutter: [paidwork_ads](https://pub.dev/packages/paidwork_ads) (client for the whole API, [source](https://github.com/Paidwork-com/paidwork-ads-dart))
 - For authors of apps and games: [Paidwork Connect SDK](https://github.com/Paidwork-com/paidwork-connect-sdk) (Flutter, Android, iOS, Unity, React Native, web and seven server languages)
 - Server card: <https://ads.paidwork.com/mcp/server-card>
 - Terms: <https://policies.paidwork.com/paidwork-ads-terms> · Privacy: <https://policies.paidwork.com/privacy-policy>
