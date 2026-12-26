@@ -140,3 +140,7 @@ in [`examples/rest-quickstart.sh`](examples/rest-quickstart.sh).
 - Server card: <https://ads.paidwork.com/mcp/server-card>
 - Terms: <https://policies.paidwork.com/paidwork-ads-terms> · Privacy: <https://policies.paidwork.com/privacy-policy>
 - Support: <ads@paidwork.com> · <https://ads.paidwork.com/contact-us>
+
+## License
+
+[MIT](LICENSE)
