@@ -136,6 +136,7 @@ in [`examples/rest-quickstart.sh`](examples/rest-quickstart.sh).
 
 ## Links
 
+- For authors of apps and games: [Paidwork Connect SDK](https://github.com/Paidwork-com/paidwork-connect-sdk) (Flutter, Android, iOS, Unity, React Native, web and seven server languages)
 - Server card: <https://ads.paidwork.com/mcp/server-card>
 - Terms: <https://policies.paidwork.com/paidwork-ads-terms> · Privacy: <https://policies.paidwork.com/privacy-policy>
 - Support: <ads@paidwork.com> · <https://ads.paidwork.com/contact-us>
