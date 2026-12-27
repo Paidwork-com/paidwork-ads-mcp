@@ -69,6 +69,23 @@ Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file
 50 tools in total; `tools/list` is the source of truth. Every tool says whether it only reads
 (`readOnlyHint`), changes something, or reaches real people (`openWorldHint`).
 
+### More tools: questions, games, budgets, your app
+
+Connect with `https://ads.paidwork.com/mcp?tools=all` for everything the REST API can do. Some clients accept only
+a few dozen tools: then add only the groups you need, for example `?tools=people,games`.
+
+| Group | What it adds |
+|---|---|
+| `people` | One question to people with an agreed answer (`ask_people`, `get_answer`), recordings of everyday tasks (`create_recording`), campaigns that repeat (`set_rounds`), ideas (`get_recommendations`) |
+| `games` | Conversion tracking (`get_tracking`, `get_funnel`) and campaigns paid for an event your server confirms (`create_event_campaign`) or for steps in a mobile game (`create_game_campaign`) |
+| `budgets` | Why proofs are refused (`get_proof_quality`), automatic budgets and automatic top-up: read, approve a change, turn off |
+| `apps` | For authors of apps and games: [Paidwork Connect](https://ads.paidwork.com/connect) and the [offerwall](https://ads.paidwork.com/offerwall) (`create_connect_app`, `set_offerwall`, `list_offerwall_rewards` and others) |
+
+These tools use the same permissions, spending limits and test mode. Among other things they can add an app, change
+its offerwall, make a new secret for it (the old one stops working at once), block a player, and turn off automatic
+budgets or automatic top-up, which only you can turn on again. The full list is in the
+[docs](https://ads.paidwork.com/developers/ai#mcp-all).
+
 ## What it can do in your name
 
 Once you approve the matching permission, the server's tools can:
