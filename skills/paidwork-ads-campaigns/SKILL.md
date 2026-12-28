@@ -27,6 +27,11 @@ accepted results, from a prepaid balance. Use the `paidwork-ads` MCP server for 
 | People visit a link, sign up, install, buy or apply, and send a screenshot or link as proof | `create_ad_campaign` |
 | People compare two responses or pick a label (evaluating AI output, labelling data) | `create_campaign`, then `add_units` for more tasks |
 
+A question can have a picture. Add `image_url` to a unit to show it above the question; in `pairwise` the answers can be
+pictures too (`response_a_image_url`, `response_b_image_url`). Each is a public address of a JPG, PNG, WebP or GIF up to
+10 MB. Paidwork copies and checks a picture before people see it, usually in a few minutes. Use only pictures the owner
+may show to other people.
+
 ## Usual flow
 
 1. `get_account`, then `get_balance`. If funds are short, `create_top_up_link` returns a payment link for

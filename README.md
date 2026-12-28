@@ -59,7 +59,7 @@ Add an HTTP MCP server with the URL `https://ads.paidwork.com/mcp`. A ready file
 | Area | Tools |
 |---|---|
 | Account and money | `get_account`, `get_balance`, `create_top_up_link`, `get_billing_history`, `get_invoice_link` |
-| Create campaigns | `create_ad_campaign` (visit, sign up, install, buy, apply, with proof), `create_campaign` (compare two responses, pick a label), `add_units` |
+| Create campaigns | `create_ad_campaign` (visit, sign up, install, buy, apply, with proof), `create_campaign` (compare two responses, pick a label), `add_units`. A question can have a picture |
 | Plan | `list_task_templates`, `list_targeting`, `suggest_price`, `improve_campaign_text` |
 | Manage | `list_campaigns`, `get_campaign`, `update_campaign`, `resubmit_campaign`, `pause_campaign`, `resume_campaign`, `delete_campaign` |
 | Results | `get_completions`, `get_results`, `list_proofs`, `get_overview`, `get_analytics`, `get_campaign_reports` |
