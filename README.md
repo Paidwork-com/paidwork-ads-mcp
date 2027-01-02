@@ -77,7 +77,7 @@ a few dozen tools: then add only the groups you need, for example `?tools=people
 | Group | What it adds |
 |---|---|
 | `people` | One question to people with an agreed answer (`ask_people`, `get_answer`), recordings of everyday tasks (`create_recording`), campaigns that repeat (`set_rounds`), ideas (`get_recommendations`) |
-| `games` | Conversion tracking (`get_tracking`, `get_funnel`) and campaigns paid for an event your server confirms (`create_event_campaign`) or for steps in a mobile game: levels, other events or minutes played (`create_game_campaign`) |
+| `games` | Conversion tracking (`get_tracking`, `get_funnel`) and campaigns paid for an event your server confirms (`create_event_campaign`) or for steps in a mobile game: levels, other events or minutes played (`create_game_campaign`), with the return of players by day 7, 30 and 90 (`get_game_return`) and prices that follow a goal (`set_game_goal`) |
 | `budgets` | Why proofs are refused (`get_proof_quality`), automatic budgets and automatic top-up: read, approve a change, turn off |
 | `apps` | For authors of apps and games: [Paidwork Connect](https://ads.paidwork.com/connect) and the [offerwall](https://ads.paidwork.com/offerwall) (`create_connect_app`, `set_offerwall`, `list_offerwall_rewards` and others) |
 
